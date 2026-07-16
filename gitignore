@@ -8,5 +8,6 @@ moc_*
 tags
 .netrwhist
 *.tags
-_build/*
-build/*
+_build/
+build/
+.settings/
