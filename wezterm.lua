@@ -2,12 +2,22 @@ local wezterm = require 'wezterm'
 local config = {}
 
 config.default_prog = { 'D:\\msys64\\msys2_shell.cmd', '-defterm', '-no-start', '-ucrt64' }
+config.line_height = 1.0
+config.use_resize_increments = true
+--config.front_end = "Software" -- 如果无效或原本就是 WebGpu，请改为 "OpenGL"
+config.window_padding = {
+  left = 4,
+  right = 4,
+  top = 0,
+  bottom = 0,
+}
 
+config.front_end = "WebGpu" -- 如果无效或原本就是 WebGpu，请改为 "OpenGL"
 -- ==========================================
 -- 3. 窗口透明度与视觉外观
 -- ==========================================
 config.color_scheme = 'Catppuccin Mocha' -- 护眼深色主题，对比度适合 TUI 工具
-config.window_background_opacity = 0.88   -- 背景不透明度（0.0 全透明 ~ 1.0 不透明）
+config.window_background_opacity = 0.85   -- 背景不透明度（0.0 全透明 ~ 1.0 不透明）
 -- Windows 11 原生背景模糊效果：可选 'Acrylic'（毛玻璃）、'Mica'（云母）或 'Tabbed'
 -- config.win32_system_backdrop = 'Acrylic'
 
@@ -39,7 +49,7 @@ config.keys = {
   { key = 'DownArrow',  mods = 'ALT', action = wezterm.action.ActivatePaneDirection 'Down' },
 
   -- 快速切换全屏
-  { key = 'F11', mods = 'NONE', action = wezterm.action.ToggleFullScreen },
+  --{ key = 'F11', mods = 'NONE', action = wezterm.action.ToggleFullScreen },
     -- 复制 / 粘贴（Linux 终端经典组合）
   { key = "C", mods = "CTRL|SHIFT", action = wezterm.action.CopyTo("Clipboard") },
   { key = "V", mods = "CTRL|SHIFT", action = wezterm.action.PasteFrom("Clipboard") },
