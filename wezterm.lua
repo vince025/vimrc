@@ -25,6 +25,11 @@ config.window_background_opacity = 0.85   -- 背景不透明度（0.0 全透明 
 -- 4. 自定义常用快捷键
 -- ==========================================
 config.keys = {
+  {
+    key = 'Enter',
+    mods = 'SHIFT',
+    action = wezterm.action.SendString('\n'), --('\x1b[13;2u'),
+  },
   -- 分屏操作（更符合直觉的快捷键）
   {
     key = 'd',
